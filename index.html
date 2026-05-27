@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agrinho 2026 - Agro forte, futuro sustentável</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    :root {
+      --verde: #2e7d32;
+      --verde-claro: #7cb342;
+      --azul: #1976d2;
+      --amarelo: #fdd835;
+      --terra: #8d6e63;
+      --claro: #f4fff6;
+      --escuro: #1b1b1b;
+      --glass: rgba(255,255,255,0.12);
+    }
+
+    body {
+      background: linear-gradient(to bottom, #f4fff6, #eef8ff);
+      color: #222;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 999;
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 8%;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--verde);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: var(--amarelo);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 8% 80px;
+      position: relative;
+      overflow: hidden;
+      background:
+      linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+      url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=1600&auto=format&fit=crop') center/cover;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      animation: fadeUp 1.2s ease;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      color: white;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      text-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    }
+
+    .hero p {
+      color: #f0f0f0;
+      font-size: 1.2rem;
+      margin-bottom: 35px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 35px;
+      border-radius: 40px;
+      background: linear-gradient(45deg, var(--verde), var(--azul));
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.4s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+    }
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 2.8rem;
+      color: var(--verde);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #555;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 25px;
+      padding: 35px 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 5px;
+      top: 0;
+      left: 0;
+      background: linear-gradient(90deg, var(--verde), var(--azul));
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card span {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      margin-bottom: 15px;
+      color: var(--verde);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 20px;
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+      align-items: center;
+      transition: 0.3s;
+    }
+
+    .timeline-item:hover {
+      transform: scale(1.02);
+    }
+
+    .timeline-icon {
+      min-width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(45deg, var(--verde), var(--azul));
+      color: white;
+      font-size: 2rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 25px;
+      position: relative;
+      cursor: pointer;
+      height: 300px;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .gallery-item .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.3rem;
+      opacity: 0;
+      transition: 0.4s;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .gallery-item:hover .overlay {
+      opacity: 1;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .stat-box {
+      background: linear-gradient(135deg, var(--verde), var(--azul));
+      color: white;
+      border-radius: 25px;
+      padding: 40px 25px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .stat-box h3 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .future {
+      background: linear-gradient(135deg, #dfffe0, #e3f2fd);
+      border-radius: 35px;
+      padding: 60px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .future h2 {
+      color: var(--verde);
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .future p {
+      max-width: 800px;
+      margin: auto;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      background: #102314;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 80px;
+    }
+
+    footer p {
+      opacity: 0.85;
+      margin-top: 10px;
+    }
+
+    .floating-leaf {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.25;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .leaf1 {
+      top: 20%;
+      left: 10%;
+    }
+
+    .leaf2 {
+      top: 70%;
+      right: 12%;
+      animation-delay: 2s;
+    }
+
+    .leaf3 {
+      top: 40%;
+      right: 20%;
+      animation-delay: 4s;
+    }
+
+    @keyframes float {
+      0%,100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-20px) rotate(8deg);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: 1s;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media(max-width: 900px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .future {
+        padding: 40px 25px;
+      }
+
+      .future h2 {
+        font-size: 2.2rem;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .section-title h2 {
+        font-size: 2rem;
+      }
+
+      .timeline-item {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">🌱 Agrinho 2026</div>
+      <ul>
+        <li><a href="#problemas">Problemas</a></li>
+        <li><a href="#solucoes">Soluções</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#futuro">Futuro</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="floating-leaf leaf1">🌿</div>
+    <div class="floating-leaf leaf2">🍃</div>
+    <div class="floating-leaf leaf3">🌱</div>
+
+    <div class="hero-content">
+      <h1>Agro forte, futuro sustentável</h1>
+      <p>
+        Tecnologia, inovação e preservação ambiental trabalhando juntas para garantir alimento, desenvolvimento e equilíbrio com a natureza.
+      </p>
+      <a href="#problemas" class="btn">Explorar</a>
+    </div>
+  </section>
+
+  <section id="problemas" class="reveal">
+    <div class="section-title">
+      <h2>Os desafios ambientais</h2>
+      <p>
+        O crescimento da produção agrícola precisa acontecer junto da preservação dos recursos naturais.
+      </p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <span>💧</span>
+        <h3>Desperdício de água</h3>
+        <p>
+          O uso excessivo da água na irrigação pode causar escassez e prejudicar rios, lagos e reservas naturais.
+        </p>
+      </div>
+
+      <div class="card">
+        <span>🏭</span>
+        <h3>Poluição</h3>
+        <p>
+          O uso inadequado de produtos químicos pode contaminar o solo, o ar e a água.
+        </p>
+      </div>
+
+      <div class="card">
+        <span>🌳</span>
+        <h3>Desmatamento</h3>
+        <p>
+          A retirada das florestas reduz a biodiversidade e contribui para mudanças climáticas.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="solucoes" class="reveal">
+    <div class="section-title">
+      <h2>Soluções sustentáveis</h2>
+      <p>
+        A tecnologia pode transformar o campo em um ambiente mais eficiente, produtivo e sustentável.
+      </p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-icon">🚜</div>
+        <div>
+          <h3>Agricultura de precisão</h3>
+          <p>
+            Sensores e drones ajudam a aplicar água e fertilizantes apenas onde é necessário.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-icon">☀️</div>
+        <div>
+          <h3>Energia limpa</h3>
+          <p>
+            Fazendas sustentáveis utilizam energia solar e fontes renováveis para reduzir impactos ambientais.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-icon">🌎</div>
+        <div>
+          <h3>Preservação ambiental</h3>
+          <p>
+            O reflorestamento e a proteção das nascentes ajudam a manter o equilíbrio da natureza.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <h3 class="counter" data-target="70">0</h3>
+        <p>% de economia de água com irrigação inteligente</p>
+      </div>
+
+      <div class="stat-box">
+        <h3 class="counter" data-target="85">0</h3>
+        <p>% de redução de desperdícios no campo</p>
+      </div>
+
+      <div class="stat-box">
+        <h3 class="counter" data-target="100">0</h3>
+        <p>% de compromisso com um futuro sustentável</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" class="reveal">
+    <div class="section-title">
+      <h2>Campo e tecnologia</h2>
+      <p>
+        O futuro da agricultura une inovação, produtividade e respeito ao meio ambiente.
+      </p>
+    </div>
+
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1200&auto=format&fit=crop" alt="Plantação sustentável">
+        <div class="overlay">Cultivo sustentável e preservação da natureza</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?q=80&w=1200&auto=format&fit=crop" alt="Tecnologia no campo">
+        <div class="overlay">Drones e inovação transformando o agro</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop" alt="Natureza">
+        <div class="overlay">Preservar o meio ambiente é garantir o futuro</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="futuro" class="reveal">
+    <div class="future">
+      <h2>Construindo o amanhã</h2>
+      <p>
+        O agro sustentável mostra que é possível produzir alimentos, gerar empregos e desenvolver a economia sem destruir o meio ambiente.
+        Quando tecnologia, consciência ambiental e inovação trabalham juntas, criamos um futuro mais equilibrado para as próximas gerações.
+        
+        Cada atitude sustentável no campo representa esperança, progresso e respeito pela vida.
+      </p>
+
+      <br><br>
+
+      <a href="#top" class="btn">Voltar ao topo</a>
+    </div>
+  </section>
+
+  <footer>
+    <h2>🌱 Concurso Agrinho 2026</h2>
+    <p>
+      Tema: Agro forte, futuro sustentável — equilíbrio entre produção e meio ambiente.
+    </p>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+
+    function revealSections() {
+      reveals.forEach(section => {
+        const top = section.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+
+        if(top < windowHeight - 100) {
+          section.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', revealSections);
+    revealSections();
+
+    const counters = document.querySelectorAll('.counter');
+
+    counters.forEach(counter => {
+      const updateCounter = () => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+
+        const increment = target / 100;
+
+        if(count < target) {
+          counter.innerText = Math.ceil(count + increment);
+          setTimeout(updateCounter, 20);
+        } else {
+          counter.innerText = target;
+        }
+      };
+
+      updateCounter();
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+
+        if(target) {
+          target.scrollIntoView({
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
